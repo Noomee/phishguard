@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishGuard AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="notification" class="notification"></div>
+
+<nav id="appNavbar" class="navbar hidden">
+    <h2>PhishGuard AI</h2>
+    <ul>
+        <li onclick="showSection('scanPage')">Scan</li>
+        <li onclick="showSection('historyPage')">History</li>
+        <li onclick="showSection('settingsPage')">Settings</li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- HOME -->
+    <div id="homePage" class="section active">
+        <div class="hero">
+            <h1 class="logo">🛡️ PhishGuard AI</h1>
+            <p>Stop Phishing Attacks Before They Happen.</p>
+            <button onclick="showSection('loginPage')">Get Started</button>
+        </div>
+
+        <div class="features">
+            <h2>Why Choose PhishGuard AI?</h2>
+            <div class="features-simple">
+                <p>⚡ Instant URL Scan</p>
+                <p>📊 AI Risk Score</p>
+                <p>🔒 Secure Dashboard</p>
+            </div>
+        </div>
+
+        <div class="pricing">
+            <h2>Pricing</h2>
+            <div class="feature-cards">
+                <div class="card">
+                    <h3>Free</h3>
+                    <p>10 scans per day</p>
+                    <p>Basic detection</p>
+                </div>
+                <div class="card">
+                    <h3>Pro – ₹499/month</h3>
+                    <p>Unlimited scans</p>
+                    <p>Advanced threat report</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginPage" class="section">
+        <h1>Login</h1>
+        <div class="vertical-box">
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="loginUser()">Login</button>
+        </div>
+    </div>
+
+    <!-- SCAN -->
+    <div id="scanPage" class="section">
+        <h1>Scan URL</h1>
+        <div class="vertical-box">
+            <input type="text" id="urlInput" placeholder="Enter URL">
+            <button onclick="checkURL()">Check URL</button>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultSection" class="section">
+        <h1>Scan Result</h1>
+        <p id="resultText"></p>
+        <button onclick="showSection('scanPage')">Back</button>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="historyPage" class="section">
+        <h1>History</h1>
+        <ul id="historyList"></ul>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="settingsPage" class="section">
+        <h1>Settings</h1>
+        <div class="vertical-box">
+            <button onclick="deleteHistory()">Delete History</button>
+            <button onclick="logoutUser()">Log Out</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
